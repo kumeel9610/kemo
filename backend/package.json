@@ -11,6 +11,7 @@
     "test": "npm run test:create-excel && npm run test:import"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.39.0",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",

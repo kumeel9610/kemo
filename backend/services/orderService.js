@@ -1,46 +1,80 @@
-import { pool } from '../db/connection.js';
+import { supabase } from '../db/supabase.js';
 
 export class OrderService {
   // Get all orders
   static async getAllOrders() {
-    const query = 'SELECT * FROM orders ORDER BY created_at DESC';
-    const result = await pool.query(query);
-    return result.rows;
+    const { data, error } = await supabase
+      .from('orders')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      throw new Error(`Failed to fetch orders: ${error.message}`);
+    }
+
+    return data;
   }
 
   // Create a new order
   static async createOrder(orderData) {
     const { customer_name, phone, city, address, product_type, notes } = orderData;
-    const query = `
-      INSERT INTO orders (customer_name, phone, city, address, product_type, notes)
-      VALUES ($1, $2, $3, $4, $5, $6)
-      RETURNING *
-    `;
-    const values = [customer_name, phone, city, address, product_type, notes];
-    const result = await pool.query(query, values);
-    return result.rows[0];
+
+    const { data, error } = await supabase
+      .from('orders')
+      .insert({
+        customer_name,
+        phone,
+        city,
+        address,
+        product_type,
+        notes,
+        status: 'pending'
+      })
+      .select()
+      .single();
+
+    if (error) {
+      throw new Error(`Failed to create order: ${error.message}`);
+    }
+
+    return data;
   }
 
   // Update order status
   static async updateOrderStatus(id, status) {
-    const query = `
-      UPDATE orders
-      SET status = $1, updated_at = CURRENT_TIMESTAMP
-      WHERE id = $2
-      RETURNING *
-    `;
-    const values = [status, id];
-    const result = await pool.query(query, values);
-    if (result.rows.length === 0) {
+    const { data, error } = await supabase
+      .from('orders')
+      .update({
+        status,
+        updated_at: new Date().toISOString()
+      })
+      .eq('id', id)
+      .select()
+      .single();
+
+    if (error) {
+      throw new Error(`Failed to update order: ${error.message}`);
+    }
+
+    if (!data) {
       throw new Error('Order not found');
     }
-    return result.rows[0];
+
+    return data;
   }
 
   // Get order by ID (helper method)
   static async getOrderById(id) {
-    const query = 'SELECT * FROM orders WHERE id = $1';
-    const result = await pool.query(query, [id]);
-    return result.rows[0];
+    const { data, error } = await supabase
+      .from('orders')
+      .select('*')
+      .eq('id', id)
+      .single();
+
+    if (error) {
+      throw new Error(`Failed to fetch order: ${error.message}`);
+    }
+
+    return data;
   }
 }

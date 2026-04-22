@@ -28,7 +28,7 @@ REACT_APP_SUPABASE_PUBLISHABLE_KEY=sb_publishable_iWrgmkO_JJrNJ01hXiHOpg_JCZKVSX
 
 Optionally add for backend integration:
 ```
-NEXT_PUBLIC_API_URL=https://your-api-domain.com
+NEXT_PUBLIC_API_URL=https://ebpdlfweiojtqwrragzc.supabase.co/rest/v1/
 ```
 
 ### 4. **Branch Configuration**
