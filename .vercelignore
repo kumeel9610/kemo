@@ -1,4 +1,4 @@
-# Files that Vercel should ignore
+# Files that Vercel should ignore during build
 node_modules
 .git
 .gitignore
@@ -9,7 +9,7 @@ yarn-error.log
 *.pem
 .DS_Store
 
-# Ignore non-frontend directories
+# Ignore backend and other directories
 backend/
 edge-api/
 desktop/
@@ -17,8 +17,13 @@ data/
 docs/
 scripts/
 
+# Ignore frontend build artifacts (Next.js handles this)
+frontend/.next/
+frontend/out/
+frontend/build/
+
 # Cache directories
-.next/cache
+.next
 .vercel
 .turbo
 coverage/
@@ -37,4 +42,3 @@ Makefile
 # Build outputs
 dist/
 build/
-out/
