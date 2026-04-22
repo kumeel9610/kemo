@@ -1,0 +1,40 @@
+# Files that Vercel should ignore
+node_modules
+.git
+.gitignore
+.env.local
+.env.*.local
+npm-debug.log
+yarn-error.log
+*.pem
+.DS_Store
+
+# Ignore non-frontend directories
+backend/
+edge-api/
+desktop/
+data/
+docs/
+scripts/
+
+# Cache directories
+.next/cache
+.vercel
+.turbo
+coverage/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# System files
+.env
+.env.example
+Makefile
+
+# Build outputs
+dist/
+build/
+out/
